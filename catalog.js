@@ -1,0 +1,7 @@
+import {library} from './library.js';
+// The original dictionary stays stable for Hevy mapping. Group boundaries match its order.
+const groups=[[11,'Chest'],[9,'Shoulders'],[12,'Back'],[4,'Posterior chain'],[19,'Legs'],[8,'Biceps'],[6,'Triceps'],[2,'Forearms'],[10,'Core'],[10,'Cardio'],[9,'Full body']];
+const bodyweight=/^(Push Up|Dip|Pull Up|Chin Up|Glute Bridge|Standing Calf Raise|Walking Lunge|Crunch|Sit Up|Plank|Side Plank|Hanging Leg Raise|Leg Raise|Russian Twist|Mountain Climber|Burpee|Running|Walking|Box Jump|Back Extension)$/;
+const overrides={'Goblet Squat':'Dumbbell','Bulgarian Split Squat':'Bodyweight','Seated Calf Raise':'Machine','Calf Press (Leg Press)':'Machine','Concentration Curl':'Dumbbell','Ab Wheel':'Other','Jump Rope':'Other','Swimming':'Bodyweight','Sled Push':'Other','Chest Supported Row':'Other','Back Extension':'Bodyweight','T Bar Row':'Barbell'};
+let offset=0;
+export const catalog=groups.flatMap(([count,muscle])=>{const entries=library.slice(offset,offset+count);offset+=count;return entries.map(name=>({name,muscle,equipment:overrides[name]||(bodyweight.test(name)?'Bodyweight':/Dumbbell|Dumbbell Row|Farmer/.test(name)?'Dumbbell':/Cable|Face Pull|Pushdown|Straight Arm/.test(name)?'Cable':/Machine|Pec Deck|Treadmill|Elliptical|Stair Climber|Cycling/.test(name)?'Machine':/Kettlebell/.test(name)?'Kettlebell':/Barbell|Clean|Snatch|T Bar|Close Grip/.test(name)?'Barbell':'Other')}));});

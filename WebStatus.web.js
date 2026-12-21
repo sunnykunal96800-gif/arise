@@ -1,0 +1,3 @@
+import React,{useEffect,useState} from 'react';
+import {Text,View} from 'react-native';
+export default function WebStatus(){const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine);useEffect(()=>{const update=()=>setOnline(navigator.onLine);window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update);};},[]);return online?null:<View style={{padding:9,backgroundColor:'#29243d'}}><Text accessibilityRole="alert" style={{color:'#e4d7ff',fontSize:13}}>Offline · Local workout drafts may be retained, but cloud history, imports, saves and sharing require internet.</Text></View>;}
